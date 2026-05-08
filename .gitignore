@@ -1,0 +1,36 @@
+# External reference frameworks — not original work
+PybulletRobotics/
+mycobot_ros2_bdw/
+
+# Old working directories
+abomination_gantry/
+jazzy/
+old_ros2_jazzy/
+vis/
+
+# Generated video outputs (large binary, created at runtime)
+*.avi
+*.mp4
+
+# Too many frames to commit (200+ PNGs)
+results/frames/
+
+# Test/reference images not part of the project
+pybullet_arm/one_piece.png
+pybullet_arm/shanks.jpg
+pybullet_arm/spiderman.png
+gantry_system/one_piece.png
+
+# System config
+ros-noetic-packages.list
+
+# ROS2 build artifacts
+build/
+install/
+log/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db

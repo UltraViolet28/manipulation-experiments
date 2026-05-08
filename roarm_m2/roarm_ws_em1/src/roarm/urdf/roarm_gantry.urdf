@@ -1,0 +1,391 @@
+<?xml version="1.0"?>
+<robot name="gantry">
+
+    <!-- Empty world link serves as the global reference frame -->
+    <link name="world"></link>
+
+    <!-- Fixed joint connecting the world frame to the base link at ground level -->
+    <joint name="base_joint" type="fixed">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <parent link="world"/>
+        <child link="base_link"/>        
+    </joint>
+
+    <!-- Base platform: 2.5m x 1.5m x 0.1m rectangular plate positioned on the ground -->
+    <link name="base_link">
+        <visual>
+            <origin xyz="0 0 0.05" rpy="0 0 0"/>
+            <geometry>
+                <box size="2.5 1.5 0.1" />
+            </geometry>
+            <material name="green">
+                <color rgba="0.2 1 0.2 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0.05" rpy="0 0 0"/>
+            <geometry>
+                <box size="2.5 1.5 0.1" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0.05" rpy="0 0 0"/>
+            <mass value="12" />
+            <inertia ixx="2.26" ixy="0.0" ixz="0.0" iyy="6.26" iyz="0.0" izz="8.5" />
+        </inertial>
+    </link>
+
+    <!-- Joint connecting base to front-left pole -->
+    <joint name="pole_1_joint" type="fixed">
+        <origin xyz="1.25 0.75 0.1" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="pole_1_link"/>
+    </joint>
+
+    <!-- Front-left pole: 0.1m x 0.1m x 1.0m vertical support -->
+    <link name="pole_1_link">
+        <visual>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.1 0.1 1.0" />
+            </geometry>
+            <material name="gray">
+                <color rgba="0.5 0.5 0.5 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.1 0.1 1.0" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <mass value="1" />
+            <inertia ixx="0.083" ixy="0.0" ixz="0.0" iyy="0.083" iyz="0.0" izz="0.00167" />
+        </inertial>
+    </link>
+
+    <!-- Joint connecting base to front-right pole -->
+    <joint name="pole_2_joint" type="fixed">
+        <origin xyz="1.25 -0.75 0.1" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="pole_2_link"/>
+    </joint>
+
+    <!-- Front-right pole: 0.1m x 0.1m x 1.0m vertical support -->
+    <link name="pole_2_link">
+        <visual>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.1 0.1 1.0" />
+            </geometry>
+            <material name="gray">
+                <color rgba="0.5 0.5 0.5 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.1 0.1 1.0" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <mass value="1" />
+            <inertia ixx="0.083" ixy="0.0" ixz="0.0" iyy="0.083" iyz="0.0" izz="0.00167" />
+        </inertial>
+    </link>
+
+    <!-- Joint connecting base to back-left pole -->
+    <joint name="pole_3_joint" type="fixed">
+        <origin xyz="-1.25 0.75 0.1" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="pole_3_link"/>
+    </joint>
+
+    <!-- Back-left pole: 0.1m x 0.1m x 1.0m vertical support -->
+    <link name="pole_3_link">
+        <visual>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.1 0.1 1.0" />
+            </geometry>
+            <material name="gray">
+                <color rgba="0.5 0.5 0.5 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.1 0.1 1.0" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <mass value="1" />
+            <inertia ixx="0.083" ixy="0.0" ixz="0.0" iyy="0.083" iyz="0.0" izz="0.00167" />
+        </inertial>
+    </link>
+
+    <!-- Joint connecting base to back-right pole -->
+    <joint name="pole_4_joint" type="fixed">
+        <origin xyz="-1.25 -0.75 0.1" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="pole_4_link"/>
+    </joint>
+
+    <!-- Back-right pole: 0.1m x 0.1m x 1.0m vertical support -->
+    <link name="pole_4_link">
+        <visual>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.1 0.1 1.0" />
+            </geometry>
+            <material name="gray">
+                <color rgba="0.5 0.5 0.5 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.1 0.1 1.0" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0.5" rpy="0 0 0"/>
+            <mass value="1" />
+            <inertia ixx="0.083" ixy="0.0" ixz="0.0" iyy="0.083" iyz="0.0" izz="0.00167" />
+        </inertial>
+    </link>
+
+    <!-- Joint connecting front-left pole to left y-rail -->
+    <joint name="y_rail_left_joint" type="fixed">
+        <origin xyz="0 0 1.0" rpy="0 0 0"/>
+        <parent link="pole_1_link"/>
+        <child link="y_rail_left_link"/>
+    </joint>
+
+    <!-- Left y-rail bar: extends between left poles along X-axis -->
+    <link name="y_rail_left_link">
+        <visual>
+            <origin xyz="-1.25 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="2.5 0.1 0.1" />
+            </geometry>
+            <material name="red">
+                <color rgba="1 0.2 0.2 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="-1.25 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="2.5 0.1 0.1" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="-1.25 0 0" rpy="0 0 0"/>
+            <mass value="2" />
+            <inertia ixx="0.00167" ixy="0.0" ixz="0.0" iyy="1.041" iyz="0.0" izz="1.041" />
+        </inertial>
+    </link>
+
+    <!-- Joint connecting front-right pole to right y-rail -->
+    <joint name="y_rail_right_joint" type="fixed">
+        <origin xyz="0 0 1.0" rpy="0 0 0"/>
+        <parent link="pole_2_link"/>
+        <child link="y_rail_right_link"/>
+    </joint>
+
+    <!-- Right y-rail bar: extends between right poles along X-axis -->
+    <link name="y_rail_right_link">
+        <visual>
+            <origin xyz="-1.25 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="2.5 0.1 0.1" />
+            </geometry>
+            <material name="red">
+                <color rgba="1 0.2 0.2 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="-1.25 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="2.5 0.1 0.1" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="-1.25 0 0" rpy="0 0 0"/>
+            <mass value="2" />
+            <inertia ixx="0.00167" ixy="0.0" ixz="0.0" iyy="1.041" iyz="0.0" izz="1.041" />
+        </inertial>
+    </link>
+
+    <!-- Prismatic joint allowing x-rail to slide along y-rails in X direction -->
+    <joint name="x_rail_joint" type="prismatic">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <parent link="y_rail_left_link"/>
+        <child link="x_rail_link"/>
+        <axis xyz="1 0 0"/>
+        <limit lower="-2.5" upper="0.0" effort="100" velocity="2.0"/>
+    </joint>
+
+
+    <!-- X-rail bar: movable bridge connecting the two y-rails -->
+    <link name="x_rail_link">
+        <visual>
+            <origin xyz="0 -0.75 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.1 1.5 0.1" />
+            </geometry>
+            <material name="blue">
+                <color rgba="0.2 0.2 1 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 -0.75 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.1 1.5 0.1" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 -0.75 0" rpy="0 0 0"/>
+            <mass value="1.5" />
+            <inertia ixx="0.281" ixy="0.0" ixz="0.0" iyy="0.00125" iyz="0.0" izz="0.281" />
+        </inertial>
+    </link>
+
+    <!-- Prismatic joint allowing cam_base to slide along x-rail in Y direction -->
+    <joint name="cam_base_joint" type="prismatic">
+        <origin xyz="0 0 -0.1" rpy="0 0 0"/>
+        <parent link="x_rail_link"/>
+        <child link="cam_base_link"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-1.5" upper="0.0" effort="50" velocity="1.5"/>
+    </joint>
+
+    <!-- Camera base platform: movable carriage that slides along the x-rail -->
+    <link name="cam_base_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.15 0.15 0.1" />
+            </geometry>
+            <material name="orange">
+                <color rgba="1 0.5 0 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.15 0.15 0.1" />
+            </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="0.5" />
+            <inertia ixx="0.00188" ixy="0.0" ixz="0.0" iyy="0.00188" iyz="0.0" izz="0.00375" />
+        </inertial>
+    </link>
+
+
+    <material name="red">
+    <color rgba="1 0 0 1"/>
+    </material>
+    
+
+    <!-- Fixed joint connecting cam_base to arm base link -->
+    <joint name="camera_joint" type="fixed">
+        <origin xyz="0 0 0" rpy="3.14159265 0 0"/>
+        <parent link="cam_base_link"/>
+        <child link="arm_base_link"/>
+    </joint>
+
+
+    <!-- Link the arm to camera base -->
+    <link name="arm_base_link">
+    <visual>
+        <geometry>
+        <mesh filename="./roarm_ws_em1/src/roarm/meshes/base.stl"/>
+        </geometry>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <material name="red"/>
+    </visual>
+    </link>
+
+    <link name="arm_l1_link">
+    <visual>
+        <geometry>
+        <mesh filename="./roarm_ws_em1/src/roarm/meshes/L1.stl"/>
+        </geometry>
+        <origin rpy="0 0 0" xyz="0 0 0"/>
+        <material name="red"/>
+    </visual>
+    </link>
+
+    <link name="arm_l2_link">
+    <visual>
+        <geometry>
+        <mesh filename="./roarm_ws_em1/src/roarm/meshes/L2.stl"/>
+        </geometry>
+        <origin rpy="0 0 0" xyz="0 0 -0.03796"/>
+        <material name="red"/>
+    </visual>
+    </link>
+
+    <link name="arm_l3_link">
+    <visual>
+        <geometry>
+        <mesh filename="./roarm_ws_em1/src/roarm/meshes/L3.stl"/>
+        </geometry>
+        <origin rpy="0 0 0" xyz="-0.03 0 -0.27477"/>
+        <material name="red"/>
+    </visual>
+    </link>
+
+    <link name="arm_l4_link">
+    <visual>
+        <geometry>
+        <mesh filename="./roarm_ws_em1/src/roarm/meshes/L4.stl"/>
+        </geometry>
+        <origin rpy="0 0 0" xyz="-0.03 0 -0.49076"/>
+        <material name="red"/>
+    </visual>
+    </link>
+
+
+
+    <joint name="base_to_L1" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="1000.0" lower="-3.14" upper="3.14" velocity="0.5"/>
+    <parent link="arm_base_link"/>
+    <child link="arm_l1_link"/>
+    <origin xyz="0 0 0"/>
+    </joint>
+
+    <joint name="L1_to_L2" type="revolute">
+    <axis xyz="0 1 0"/>
+    <limit effort="1000.0" lower="-1.570796" upper="1.570796" velocity="0.5"/>
+    <parent link="arm_l1_link"/>
+    <child link="arm_l2_link"/>
+    <origin xyz="0 0 0.03796"/>
+    </joint>
+
+    <joint name="L2_to_L3" type="revolute">
+    <axis xyz="0 1 0"/>
+    <limit effort="1000.0" lower="-0.78539815" upper="3.1415926" velocity="0.5"/>
+    <parent link="arm_l2_link"/>
+    <child link="arm_l3_link"/>
+    <origin xyz="0.03 0 0.23682"/>
+    </joint>
+
+    <joint name="L3_to_L4" type="revolute">
+    <axis xyz="0 1 0"/>
+    <limit effort="1000.0" lower="-2.3561942" upper="2.3561942" velocity="0.5"/>
+    <parent link="arm_l3_link"/>
+    <child link="arm_l4_link"/>
+    <origin xyz="0 0 0.21599"/>
+    </joint>
+
+
+</robot>

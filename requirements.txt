@@ -1,0 +1,6 @@
+pybullet==3.2.6
+opencv-python
+imageio
+numpy
+pyserial
+# ROS2 Jazzy — install separately via apt, not pip
